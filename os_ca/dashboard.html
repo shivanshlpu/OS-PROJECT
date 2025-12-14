@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Toolkit - Advanced OS Simulator</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <canvas id="networkCanvas"></canvas>
+        <div class="gradient-overlay"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="badge">🔒 SYSTEM LEVEL TOOL</div>
+                    <h1 class="glitch" data-text="DEADLOCK TOOLKIT">DEADLOCK TOOLKIT</h1>
+                    <p class="hero-subtitle">Visual Deadlock Detection & OS Simulator</p>
+                    <p class="hero-description">
+                        Advanced real-time deadlock detection, resource allocation visualization,
+                        and recovery simulation for operating systems education.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="index.html" class="btn btn-primary glow">
+                            <span>⚡ Launch Simulator</span>
+                        </a>
+                        <a href="#demo" class="btn btn-secondary">
+                            <span>📊 View Demo</span>
+                        </a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">5+</div>
+                            <div class="stat-label">Algorithms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Real-Time</div>
+                            <div class="stat-label">Detection</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Interactive</div>
+                            <div class="stat-label">Visualization</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="graph-container">
+                        <canvas id="heroGraph"></canvas>
+                        <div class="graph-overlay">
+                            <div class="pulse-dot" style="top: 20%; left: 30%;"></div>
+                            <div class="pulse-dot" style="top: 60%; left: 70%;"></div>
+                            <div class="pulse-dot" style="top: 80%; left: 40%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>CORE CAPABILITIES</h2>
+                <p>Enterprise-grade deadlock analysis tools</p>
+            </div>
+            <div class="features-grid">
+                <div class="glass-card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Deadlock Detection</h3>
+                    <p>Real-time cycle detection using wait-for graphs and resource allocation algorithms</p>
+                    <div class="card-tech">
+                        <span>DFS Algorithm</span>
+                        <span>Graph Theory</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Resource Visualization</h3>
+                    <p>Interactive drag-and-drop resource allocation graphs with live edge management</p>
+                    <div class="card-tech">
+                        <span>Canvas API</span>
+                        <span>SVG Graphics</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon">🏦</div>
+                    <h3>Banker's Algorithm</h3>
+                    <p>Safe state detection with step-by-step execution and matrix visualization</p>
+                    <div class="card-tech">
+                        <span>Avoidance</span>
+                        <span>Safety Check</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>Recovery Simulation</h3>
+                    <p>Process termination, resource preemption, and rollback mechanisms</p>
+                    <div class="card-tech">
+                        <span>Kill Process</span>
+                        <span>Preemption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="demo-content">
+                <div class="demo-left">
+                    <h2>SYSTEM-LEVEL PRECISION</h2>
+                    <p>Built for operating systems education, research, and understanding complex deadlock scenarios.
+                    </p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Multiple detection algorithms (DFS, Wait-For Graph)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Classic scenarios (Dining Philosophers, Producer-Consumer)</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Real-time monitoring with statistics tracking</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Recovery mechanisms with instant feedback</span>
+                        </li>
+                    </ul>
+                    <a href="index.html" class="btn btn-outline">Explore Features →</a>
+                </div>
+                <div class="demo-right">
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="terminal-title">deadlock_detector.exe</div>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line">$ ./detect_deadlock --graph rag.json</div>
+                            <div class="terminal-line output">Analyzing resource allocation...</div>
+                            <div class="terminal-line output">Building wait-for graph...</div>
+                            <div class="terminal-line output">Running DFS cycle detection...</div>
+                            <div class="terminal-line error">⚠️ DEADLOCK DETECTED</div>
+                            <div class="terminal-line output">Cycle: P1 → P2 → P3 → P1</div>
+                            <div class="terminal-line output">Processes in deadlock: 3</div>
+                            <div class="terminal-line">$ ./recover --kill P1</div>
+                            <div class="terminal-line success">✓ Process P1 terminated</div>
+                            <div class="terminal-line success">✓ Deadlock resolved</div>
+                            <div class="terminal-line cursor">█</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to simulate real OS deadlocks?</h2>
+                <p>Experience the most advanced deadlock visualization toolkit</p>
+                <a href="index.html" class="btn btn-cta">
+                    <span>START SIMULATION</span>
+                    <div class="btn-glow"></div>
+                </a>
+            </div>
+        </div>
+        <div class="wave-bg"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Deadlock Prevention & Recovery Toolkit | Built for OS Education</p>
+        </div>
+    </footer>
+
+    <!-- Creative Floating Creator Badge -->
+    <div class="creator-badge">
+        <div class="badge-icon">👥</div>
+        <div class="badge-content">
+            <div class="badge-title">Crafted by</div>
+            <div class="creator-cards">
+                <div class="creator-card">
+                    <div class="creator-initial">S</div>
+                    <div class="creator-name">Shoeb Raza</div>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-initial">S</div>
+                    <div class="creator-name">Shivansh Tiwari</div>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-initial">S</div>
+                    <div class="creator-name">Shobhit Kumar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Creative Floating Badge */
+        .creator-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .badge-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse-badge 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-badge {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 30px rgba(102, 126, 234, 0.7);
+            }
+        }
+
+        .badge-icon:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .badge-content {
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 0;
+            margin-left: 0;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .creator-badge:hover .badge-content {
+            max-width: 300px;
+            opacity: 1;
+            padding: 15px;
+            margin-left: 10px;
+        }
+
+        .badge-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .creator-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .creator-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .creator-card:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.4);
+            transform: translateX(5px);
+        }
+
+        .creator-initial {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .creator-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .creator-badge {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .badge-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .creator-badge:hover .badge-content {
+                max-width: 250px;
+            }
+        }
+    </style>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

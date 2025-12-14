@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+</header>
+
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('graph')">Resource Allocation Graph</button>
+    <button class="tab" onclick="switchTab('banker')">Banker's Algorithm</button>
+    <button class="tab" onclick="switchTab('scenarios')">Scenarios</button>
+    <button class="tab" onclick="switchTab('detection')">Deadlock Detection</button>
+    <button class="tab" onclick="switchTab('theory')">Theory</button>
+</div>
+
+<!-- Resource Allocation Graph Tab -->
+<div id="graph" class="tab-content active">
+    <div class="card">
+        <h2>Resource Allocation Graph (RAG)</h2>
+        <div class="controls">
+            <button class="btn btn-primary" onclick="addProcess()">➕ Add Process</button>
+            <button class="btn btn-primary" onclick="addResource()">➕ Add Resource</button>
+            <button class="btn btn-secondary" onclick="addEdge()">🔗 Add Edge</button>
+            <button class="btn btn-danger" onclick="clearGraph()">🗑️ Clear Graph</button>
+            <button class="btn btn-success" onclick="detectDeadlock()">🔍 Detect Deadlock</button>
+        </div>
+        <div id="graphCanvas"></div>
+        <div id="graphStatus"></div>
+    </div>
+</div>
+
+<!-- Banker's Algorithm Tab -->
+<div id="banker" class="tab-content">
+    <div class="card">
+        <h2>Banker's Algorithm Simulator</h2>
+        <div class="input-group">
+            <label>Number of Processes:</label>
+            <input type="number" id="numProcesses" value="5" min="1" max="10">
+        </div>
+        <div class="input-group">
+            <label>Number of Resources:</label>
+            <input type="number" id="numResources" value="3" min="1" max="10">
+        </div>
+        <button class="btn btn-primary" onclick="initializeBanker()">Initialize Matrices</button>
+
+        <div id="bankerMatrices"></div>
+        <div class="controls">
+            <button class="btn btn-success" onclick="runBankerAlgorithm()">▶️ Run Algorithm</button>
+            <button class="btn btn-secondary" onclick="loadExample()">📋 Load Example</button>
+        </div>
+        <div id="bankerResult"></div>
+    </div>
+</div>
+
+<!-- Scenarios Tab -->
+<div id="scenarios" class="tab-content">
+    <div class="card">
+        <h2>Classic Deadlock Scenarios</h2>
+        <div class="grid">
+            <div class="card scenario-card" onclick="runScenario('dining')">
+                <h3>🍽️ Dining Philosophers</h3>
+                <p>Five philosophers sitting at a table with five chopsticks</p>
+            </div>
+            <div class="card scenario-card" onclick="runScenario('producer')">
+                <h3>🏭 Producer-Consumer</h3>
+                <p>Multiple producers and consumers sharing a bounded buffer</p>
+            </div>
+            <div class="card scenario-card" onclick="runScenario('readers')">
+                <h3>📚 Readers-Writers</h3>
+                <p>Multiple readers and writers accessing shared data</p>
+            </div>
+            <div class="card scenario-card" onclick="runScenario('traffic')">
+                <h3>🚗 Traffic Intersection</h3>
+                <p>Four-way intersection deadlock simulation</p>
+            </div>
+        </div>
+        <div id="scenarioVisualization"></div>
+    </div>
+</div>
+
+<!-- Detection Tab -->
+<div id="detection" class="tab-content">
+    <div class="card">
+        <h2>🔍 Real-Time Deadlock Detection</h2>
+
+        <div class="alert alert-info">
+            <strong>How it works:</strong> The Wait-For Graph shows which processes are waiting for others.
+            A cycle in this graph indicates a deadlock. Processes in a deadlock cycle are highlighted in red.
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="addDetectionProcess()">➕ Add Process</button>
+            <button class="btn btn-success" onclick="runDetection()">🔍 Run Detection</button>
+            <button class="btn btn-secondary" onclick="loadDetectionExample()">📋 Load Example</button>
+            <button class="btn btn-primary" id="startMonitoring" onclick="startMonitoring()">▶️ Start
+                Monitoring</button>
+            <button class="btn btn-danger" id="stopMonitoring" onclick="stopMonitoring()" disabled>⏸️ Stop
+                Monitoring</button>
+            <button class="btn btn-danger" onclick="resetDetectionSystem()">🔄 Reset</button>
+        </div>
+
+        <div class="grid">
+            <div>
+                <h3>Wait-For Graph</h3>
+                <canvas id="waitForGraph" width="400" height="300"></canvas>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">
+                    🟣 Running Process | 🔴 Deadlocked Process
+                </p>
+            </div>
+            <div>
+                <h3>Detection Statistics</h3>
+                <canvas id="statsChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Process Management</h3>
+            <p style="opacity: 0.8; margin-bottom: 15px;">
+                Configure which processes are waiting for others. Select "Waiting for" to create dependencies.
+            </p>
+            <div id="processList"></div>
+        </div>
+
+        <div id="detectionLog"></div>
+    </div>
+</div>
+
+<!-- Theory Tab -->
+<div id="theory" class="tab-content">
+    <div class="card">
+        <h2>📖 Deadlock Theory</h2>
+
+        <h3>What is Deadlock?</h3>
+        <p>A deadlock is a situation where a set of processes are blocked because each process is holding a
+            resource and waiting for another resource acquired by some other process.</p>
+
+        <h3>Necessary Conditions (Coffman Conditions)</h3>
+        <div class="alert alert-info">
+            <ol>
+                <li><strong>Mutual Exclusion:</strong> At least one resource must be held in a non-sharable mode
+                </li>
+                <li><strong>Hold and Wait:</strong> A process must be holding at least one resource and waiting
+                    for additional resources</li>
+                <li><strong>No Preemption:</strong> Resources cannot be forcibly removed from processes</li>
+                <li><strong>Circular Wait:</strong> A circular chain of processes exists where each process
+                    holds resources needed by the next</li>
+            </ol>
+        </div>
+
+        <h3>Prevention Strategies</h3>
+        <ul>
+            <li><strong>Resource Ordering:</strong> Impose a total ordering on resources</li>
+            <li><strong>Banker's Algorithm:</strong> Ensure system never enters unsafe state</li>
+            <li><strong>Wait-Die/Wound-Wait:</strong> Timestamp-based prevention</li>
+        </ul>
+
+        <h3>Detection & Recovery</h3>
+        <ul>
+            <li><strong>Detection:</strong> Use resource allocation graphs or wait-for graphs</li>
+            <li><strong>Recovery:</strong> Process termination or resource preemption</li>
+        </ul>
+    </div>
+</div>
+</div>
+
+<!-- Modal for Adding Edges -->
+<div id="edgeModal" class="modal-overlay">
+    <div class="modal">
+        <h3>🔗 Add Edge</h3>
+        <p style="opacity: 0.8; margin-bottom: 20px;">Create a dependency between a process and a resource.</p>
+
+        <div class="input-group">
+            <label>From (Source):</label>
+            <select id="edgeFrom">
+                <option value="">-- Select Source --</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>To (Target):</label>
+            <select id="edgeTo">
+                <option value="">-- Select Target --</option>
+            </select>
+        </div>
+
+        <div class="alert alert-info" style="font-size: 0.9rem; margin-top: 15px;">
+            <strong>Note:</strong> Edges typically go from Process → Resource (request) or Resource → Process
+            (allocation).
+        </div>
+
+        <div class="modal-buttons">
+            <!DOCTYPE html>
+            <html lang="en">
+            </header>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('graph')">Resource Allocation Graph</button>
+                <button class="tab" onclick="switchTab('banker')">Banker's Algorithm</button>
+                <button class="tab" onclick="switchTab('scenarios')">Scenarios</button>
+                <button class="tab" onclick="switchTab('detection')">Deadlock Detection</button>
+                <button class="tab" onclick="switchTab('theory')">Theory</button>
+            </div>
+
+            <!-- Resource Allocation Graph Tab -->
+            <div id="graph" class="tab-content active">
+                <div class="card">
+                    <h2>Resource Allocation Graph (RAG)</h2>
+                    <div class="controls">
+                        <button class="btn btn-primary" onclick="addProcess()">➕ Add Process</button>
+                        <button class="btn btn-primary" onclick="addResource()">➕ Add Resource</button>
+                        <button class="btn btn-secondary" onclick="addEdge()">🔗 Add Edge</button>
+                        <button class="btn btn-danger" onclick="clearGraph()">🗑️ Clear Graph</button>
+                        <button class="btn btn-success" onclick="detectDeadlock()">🔍 Detect Deadlock</button>
+                    </div>
+                    <div id="graphCanvas"></div>
+                    <div id="graphStatus"></div>
+                </div>
+            </div>
+
+            <!-- Banker's Algorithm Tab -->
+            <div id="banker" class="tab-content">
+                <div class="card">
+                    <h2>Banker's Algorithm Simulator</h2>
+                    <div class="input-group">
+                        <label>Number of Processes:</label>
+                        <input type="number" id="numProcesses" value="5" min="1" max="10">
+                    </div>
+                    <div class="input-group">
+                        <label>Number of Resources:</label>
+                        <input type="number" id="numResources" value="3" min="1" max="10">
+                    </div>
+                    <button class="btn btn-primary" onclick="initializeBanker()">Initialize Matrices</button>
+
+                    <div id="bankerMatrices"></div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="runBankerAlgorithm()">▶️ Run Algorithm</button>
+                        <button class="btn btn-secondary" onclick="loadExample()">📋 Load Example</button>
+                    </div>
+                    <div id="bankerResult"></div>
+                </div>
+            </div>
+
+            <!-- Scenarios Tab -->
+            <div id="scenarios" class="tab-content">
+                <div class="card">
+                    <h2>Classic Deadlock Scenarios</h2>
+                    <div class="grid">
+                        <div class="card scenario-card" onclick="runScenario('dining')">
+                            <h3>🍽️ Dining Philosophers</h3>
+                            <p>Five philosophers sitting at a table with five chopsticks</p>
+                        </div>
+                        <div class="card scenario-card" onclick="runScenario('producer')">
+                            <h3>🏭 Producer-Consumer</h3>
+                            <p>Multiple producers and consumers sharing a bounded buffer</p>
+                        </div>
+                        <div class="card scenario-card" onclick="runScenario('readers')">
+                            <h3>📚 Readers-Writers</h3>
+                            <p>Multiple readers and writers accessing shared data</p>
+                        </div>
+                        <div class="card scenario-card" onclick="runScenario('traffic')">
+                            <h3>🚗 Traffic Intersection</h3>
+                            <p>Four-way intersection deadlock simulation</p>
+                        </div>
+                    </div>
+                    <div id="scenarioVisualization"></div>
+                </div>
+            </div>
+
+            <!-- Detection Tab -->
+            <div id="detection" class="tab-content">
+                <div class="card">
+                    <h2>🔍 Real-Time Deadlock Detection</h2>
+
+                    <div class="alert alert-info">
+                        <strong>How it works:</strong> The Wait-For Graph shows which processes are waiting for others.
+                        A cycle in this graph indicates a deadlock. Processes in a deadlock cycle are highlighted in
+                        red.
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-primary" onclick="addDetectionProcess()">➕ Add Process</button>
+                        <button class="btn btn-success" onclick="runDetection()">🔍 Run Detection</button>
+                        <button class="btn btn-secondary" onclick="loadDetectionExample()">📋 Load Example</button>
+                        <button class="btn btn-primary" id="startMonitoring" onclick="startMonitoring()">▶️ Start
+                            Monitoring</button>
+                        <button class="btn btn-danger" id="stopMonitoring" onclick="stopMonitoring()" disabled>⏸️ Stop
+                            Monitoring</button>
+                        <button class="btn btn-danger" onclick="resetDetectionSystem()">🔄 Reset</button>
+                    </div>
+
+                    <div class="grid">
+                        <div>
+                            <h3>Wait-For Graph</h3>
+                            <canvas id="waitForGraph" width="400" height="300"></canvas>
+                            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">
+                                🟣 Running Process | 🔴 Deadlocked Process
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Detection Statistics</h3>
+                            <canvas id="statsChart" width="400" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Process Management</h3>
+                        <p style="opacity: 0.8; margin-bottom: 15px;">
+                            Configure which processes are waiting for others. Select "Waiting for" to create
+                            dependencies.
+                        </p>
+                        <div id="processList"></div>
+                    </div>
+
+                    <div id="detectionLog"></div>
+                </div>
+            </div>
+
+            <!-- Theory Tab -->
+            <div id="theory" class="tab-content">
+                <div class="card">
+                    <h2>📖 Deadlock Theory</h2>
+
+                    <h3>What is Deadlock?</h3>
+                    <p>A deadlock is a situation where a set of processes are blocked because each process is holding a
+                        resource and waiting for another resource acquired by some other process.</p>
+
+                    <h3>Necessary Conditions (Coffman Conditions)</h3>
+                    <div class="alert alert-info">
+                        <ol>
+                            <li><strong>Mutual Exclusion:</strong> At least one resource must be held in a non-sharable
+                                mode
+                            </li>
+                            <li><strong>Hold and Wait:</strong> A process must be holding at least one resource and
+                                waiting
+                                for additional resources</li>
+                            <li><strong>No Preemption:</strong> Resources cannot be forcibly removed from processes</li>
+                            <li><strong>Circular Wait:</strong> A circular chain of processes exists where each process
+                                holds resources needed by the next</li>
+                        </ol>
+                    </div>
+
+                    <h3>Prevention Strategies</h3>
+                    <ul>
+                        <li><strong>Resource Ordering:</strong> Impose a total ordering on resources</li>
+                        <li><strong>Banker's Algorithm:</strong> Ensure system never enters unsafe state</li>
+                        <li><strong>Wait-Die/Wound-Wait:</strong> Timestamp-based prevention</li>
+                    </ul>
+
+                    <h3>Detection & Recovery</h3>
+                    <ul>
+                        <li><strong>Detection:</strong> Use resource allocation graphs or wait-for graphs</li>
+                        <li><strong>Recovery:</strong> Process termination or resource preemption</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Adding Edges -->
+        <div id="edgeModal" class="modal-overlay">
+            <div class="modal">
+                <h3>🔗 Add Edge</h3>
+                <p style="opacity: 0.8; margin-bottom: 20px;">Create a dependency between a process and a resource.</p>
+
+                <div class="input-group">
+                    <label>From (Source):</label>
+                    <select id="edgeFrom">
+                        <option value="">-- Select Source --</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>To (Target):</label>
+                    <select id="edgeTo">
+                        <option value="">-- Select Target --</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-info" style="font-size: 0.9rem; margin-top: 15px;">
+                    <strong>Note:</strong> Edges typically go from Process → Resource (request) or Resource → Process
+                    (allocation).
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="closeEdgeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="confirmAddEdge()">Add Edge</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript Files -->
+        <script src="js/interactions.js"></script>
+        <script src="js/app.js"></script>
+        <script src="js/graph.js"></script>
+        <script src="js/banker.js"></script>
+        <script src="js/scenarios.js"></script>
+        <script src="js/detection.js"></script>
+        </body>
+
+</html>

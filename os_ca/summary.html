@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Toolkit: The Ultimate Guide</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: '#0a0a0f',
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        glassHover: 'rgba(255, 255, 255, 0.1)',
+                        primary: '#6366f1',    // Indigo
+                        secondary: '#8b5cf6',  // Violet
+                        accent: '#ec4899',     // Pink
+                        cyan: '#06b6d4',       // Cyan
+                        emerald: '#10b981',    // Emerald
+                        surface: '#13131f',
+                        codeBg: '#1a1a2e',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #6366f1, #ec4899);
+            border-radius: 4px;
+        }
+
+        body {
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .blurred-blob {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+        }
+
+        .glass-card {
+            background: rgba(19, 19, 31, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%);
+            border-left: 3px solid #6366f1;
+            color: white;
+        }
+
+        /* Syntax Highlighting */
+        .token.comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .token.keyword {
+            color: #c084fc;
+        }
+
+        .token.function {
+            color: #60a5fa;
+        }
+
+        .token.string {
+            color: #34d399;
+        }
+
+        .token.number {
+            color: #f472b6;
+        }
+    </style>
+</head>
+
+<body class="antialiased relative">
+
+    <!-- Background Ambience -->
+    <div class="blurred-blob bg-primary/20 w-[500px] h-[500px] top-0 left-0 animate-float"></div>
+    <div class="blurred-blob bg-accent/20 w-[400px] h-[400px] bottom-0 right-0 animate-float"
+        style="animation-delay: 2s"></div>
+
+    <div class="flex">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-80 h-screen fixed sticky top-0 border-r border-white/5 bg-[#0a0a0f]/95 backdrop-blur-xl z-50 flex flex-col hidden lg:flex">
+            <div class="p-8">
+                <h1
+                    class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent mb-2">
+                    DEADLOCK DOCS
+                </h1>
+                <p class="text-xs text-gray-500 uppercase tracking-widest">Complete Reference</p>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto px-4 py-2 space-y-6">
+                <!-- Overview -->
+                <div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">00. Overview
+                    </div>
+                    <ul class="space-y-1">
+                        <li><a href="#intro"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Introduction
+                                & Stats</a></li>
+                    </ul>
+                </div>
+
+                <!-- Theory -->
+                <div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">01. OS Theory
+                    </div>
+                    <ul class="space-y-1">
+                        <li><a href="#coffman"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Coffman
+                                Conditions</a></li>
+                        <li><a href="#strategies"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Handling
+                                Strategies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Graphs -->
+                <div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">02. Graph Theory
+                    </div>
+                    <ul class="space-y-1">
+                        <li><a href="#rag"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Resource
+                                Allocation Graph</a></li>
+                        <li><a href="#cycles"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Cycles
+                                vs Knots</a></li>
+                        <li><a href="#wfg"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Wait-For
+                                Graph</a></li>
+                    </ul>
+                </div>
+
+                <!-- Banker's -->
+                <div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">03. Banker's
+                        Algo</div>
+                    <ul class="space-y-1">
+                        <li><a href="#banker-concept"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Concept
+                                (Zero to Hero)</a></li>
+                        <li><a href="#banker-math"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">The
+                                Mathematics</a></li>
+                        <li><a href="#banker-steps"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Safety
+                                Algorithm</a></li>
+                    </ul>
+                </div>
+
+                <!-- Implementation -->
+                <div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">04. Code
+                        Implementation</div>
+                    <ul class="space-y-1">
+                        <li><a href="#impl-dfs"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">DFS
+                                Cycle Detection</a></li>
+                        <li><a href="#impl-banker"
+                                class="nav-item block px-4 py-2 text-sm text-gray-400 hover:text-white transition rounded-r-lg">Banker's
+                                Module</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 z-10 px-8 py-16 lg:px-16 lg:py-24 max-w-7xl mx-auto">
+
+            <!-- SECTION 0: OVERVIEW -->
+            <section id="intro" class="mb-32">
+                <div
+                    class="inline-flex items-center px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-bold mb-6">
+                    COMPLETE REFERENCE
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                    Deadlock Prevention & <br>
+                    <span
+                        class="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">Recovery
+                        Toolkit</span>
+                </h1>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-3xl font-bold text-white mb-1">5+</div>
+                        <div class="text-xs text-gray-500 uppercase">Core Algorithms</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-3xl font-bold text-white mb-1">HTML5</div>
+                        <div class="text-xs text-gray-500 uppercase">Canvas API</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-3xl font-bold text-white mb-1">O(V+E)</div>
+                        <div class="text-xs text-gray-500 uppercase">DFS Efficiency</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-center">
+                        <div class="text-3xl font-bold text-white mb-1">100%</div>
+                        <div class="text-xs text-gray-500 uppercase">Interactive</div>
+                    </div>
+                </div>
+
+                <p class="text-xl text-gray-400 leading-relaxed">
+                    This toolkit visualizes complex Operating System concepts. From detecting cycles in graphs to
+                    simulating the mathematical safety of resource allocation, every module is built to be interactive
+                    and educational.
+                </p>
+            </section>
+
+            <hr class="border-white/5 mb-32">
+
+            <!-- SECTION 1: OS THEORY -->
+            <section id="coffman" class="mb-32">
+                <div class="flex items-center gap-4 mb-8">
+                    <span
+                        class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold">01</span>
+                    <h2 class="text-4xl font-bold">The Coffman Conditions</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-white mb-2">1. Mutual Exclusion</h3>
+                        <p class="text-sm text-gray-400">Resources cannot be shared. Only one process can use a resource
+                            at a time (e.g., Printer, Mutex).</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-purple-500">
+                        <h3 class="text-xl font-bold text-white mb-2">2. Hold and Wait</h3>
+                        <p class="text-sm text-gray-400">A process holding resources is waiting for others to be
+                            released.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-orange-500">
+                        <h3 class="text-xl font-bold text-white mb-2">3. No Preemption</h3>
+                        <p class="text-sm text-gray-400">Resources cannot be forcibly taken away; they must be released
+                            voluntarily.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-red-500">
+                        <h3 class="text-xl font-bold text-white mb-2">4. Circular Wait</h3>
+                        <p class="text-sm text-gray-400">P1 waits for P2, P2 waits for P3... and Pn waits for P1. A
+                            closed loop of dependencies.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strategies" class="mb-32">
+                <h2 class="text-3xl font-bold mb-8">Handling Strategies</h2>
+                <div class="space-y-4">
+                    <div class="glass-card p-6 rounded-xl flex gap-6 items-center">
+                        <div class="text-emerald-400 font-mono font-bold">PREVENTION</div>
+                        <p class="text-sm text-gray-400">Design system to break one of the 4 conditions (e.g., make all
+                            resources shareable).</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex gap-6 items-center">
+                        <div class="text-blue-400 font-mono font-bold">AVOIDANCE</div>
+                        <p class="text-sm text-gray-400">Dynamic assessment. Before allocating, check if system stays
+                            Safe (Banker's Algorithm).</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl flex gap-6 items-center">
+                        <div class="text-red-400 font-mono font-bold">DETECTION</div>
+                        <p class="text-sm text-gray-400">Let deadlock happen. Periodically check graph for cycles.
+                            Recover by killing processes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: GRAPH THEORY -->
+            <section id="rag" class="mb-32">
+                <div class="flex items-center gap-4 mb-8">
+                    <span
+                        class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold">02</span>
+                    <h2 class="text-4xl font-bold">Resource Allocation Graph (RAG)</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-white mb-6">Graph Components</h3>
+                        <ul class="space-y-6">
+                            <li class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full border-2 border-blue-500 bg-blue-500/10 flex items-center justify-center font-bold text-blue-400">
+                                    P</div>
+                                <div>
+                                    <div class="text-white font-bold">Process Nodes</div>
+                                    <div class="text-xs text-gray-500">Active threads (Circles)</div>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div
+                                    class="w-12 h-12 rounded border-2 border-emerald-500 bg-emerald-500/10 flex items-center justify-center font-bold text-emerald-400">
+                                    R</div>
+                                <div>
+                                    <div class="text-white font-bold">Resource Nodes</div>
+                                    <div class="text-xs text-gray-500">Hardware/Locks (Squares)</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl flex items-center justify-center relative">
+                        <!-- Visual SVG Graph -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="mb-8">
+                                <span class="text-blue-400 font-bold">P1</span>
+                                <span class="text-gray-500 mx-2">──── Request ───►</span>
+                                <span class="text-emerald-400 font-bold">R1</span>
+                            </div>
+                            <div>
+                                <span class="text-emerald-400 font-bold">R1</span>
+                                <span class="text-gray-500 mx-2">── Assignment ──►</span>
+                                <span class="text-blue-400 font-bold">P2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cycles" class="mb-32">
+                <h2 class="text-3xl font-bold mb-8">Cycles vs Knots</h2>
+                <div class="glass-card rounded-2xl overflow-hidden mb-8">
+                    <table class="w-full text-left">
+                        <thead class="bg-white/5 border-b border-white/5">
+                            <tr>
+                                <th class="p-6">Resource Type</th>
+                                <th class="p-6">Cycle Meaning</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr>
+                                <td class="p-6 font-bold text-red-400">Single Instance</td>
+                                <td class="p-6">Cycle == DEADLOCK. Necessary & Sufficient.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-6 font-bold text-yellow-400">Multi Instance</td>
+                                <td class="p-6">Cycle != Deadlock. Only a **Knot** guarantees deadlock.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 3: BANKER'S ALGORITHM -->
+            <section id="banker-concept" class="mb-32">
+                <div class="flex items-center gap-4 mb-8">
+                    <span
+                        class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold">03</span>
+                    <h2 class="text-4xl font-bold">Banker's Algorithm: Zero to Hero</h2>
+                </div>
+
+                <!-- ZERO: Analogy -->
+                <div class="glass-card p-10 rounded-3xl mb-12 relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/20 blur-3xl rounded-full"></div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Level 0: The Bank Analogy</h3>
+                    <p class="text-gray-300 transform leading-relaxed text-lg">
+                        Imagine a bank has <strong>$100</strong>. It lends money to customers. The bank must NEVER lend
+                        money if it puts itself in a position where it cannot fulfill the *maximum promise* of at least
+                        one customer.
+                    </p>
+                    <div class="mt-6 flex gap-4">
+                        <div class="bg-green-500/10 border border-green-500/30 p-4 rounded-lg">
+                            <strong class="text-green-400">Safe State:</strong> Bank can sequence loans so everyone
+                            finishes.
+                        </div>
+                        <div class="bg-red-500/10 border border-red-500/30 p-4 rounded-lg">
+                            <strong class="text-red-400">Unsafe State:</strong> Bank is stuck. Cannot guarantee anyone
+                            finishes.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HERO: Math -->
+                <div id="banker-math" class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-white mb-4">Level 1: The Matrices</h3>
+                        <ul class="space-y-4 font-mono text-sm">
+                            <li class="flex justify-between border-b border-white/5 pb-2">
+                                <span class="text-blue-400">Available[m]</span>
+                                <span class="text-gray-500">Free resources</span>
+                            </li>
+                            <li class="flex justify-between border-b border-white/5 pb-2">
+                                <span class="text-purple-400">Max[n][m]</span>
+                                <span class="text-gray-500">Max demand</span>
+                            </li>
+                            <li class="flex justify-between border-b border-white/5 pb-2">
+                                <span class="text-emerald-400">Allocation[n][m]</span>
+                                <span class="text-gray-500">Currently held</span>
+                            </li>
+                            <li class="flex justify-between pt-2">
+                                <span class="text-pink-400 font-bold">Need[n][m]</span>
+                                <span class="text-gray-500">Max - Alloc</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="banker-steps" class="glass-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-white mb-4">Level 2: Safety Algorithm</h3>
+                        <ol class="space-y-4 text-sm text-gray-400 list-decimal pl-4">
+                            <li>Set <code>Work = Available</code>.</li>
+                            <li>Find Process Pi where <code>Finish[i] == false</code> AND <code>Need[i] <= Work</code>.
+                            </li>
+                            <li>If found:
+                                <div class="bg-black/30 p-2 rounded mt-1 font-mono text-xs text-white">
+                                    Work += Alloc[i]; <br>
+                                    Finish[i] = true;
+                                </div>
+                            </li>
+                            <li>Repeat until all true (Safe) or stuck (Unsafe).</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: IMPLEMENTATION -->
+            <section id="impl-dfs" class="mb-32">
+                <div class="flex items-center gap-4 mb-8">
+                    <span
+                        class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white font-bold">04</span>
+                    <h2 class="text-4xl font-bold">Implementation: DFS Detection</h2>
+                </div>
+
+                <div class="glass-card rounded-2xl border-l-4 border-cyan-500 overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="bg-[#0d0d14] p-6 font-mono text-xs overflow-x-auto text-gray-300">
+                            <pre>
+<span class="token keyword">function</span> <span class="token function">detectCycle</span>(node) {
+    <span class="token comment">// Three-Color Algorithm</span>
+    visited.add(node);      <span class="token comment">// BLACK</span>
+    recStack.add(node);     <span class="token comment">// GRAY</span>
+
+    <span class="token keyword">for</span> (<span class="token keyword">let</span> neighbor <span class="token keyword">of</span> graph[node]) {
+        <span class="token keyword">if</span> (!visited.has(neighbor)) {
+            <span class="token keyword">if</span> (detectCycle(neighbor)) 
+                <span class="token keyword">return</span> <span class="token boolean">true</span>;
+        } 
+        <span class="token keyword">else</span> <span class="token keyword">if</span> (recStack.has(neighbor)) {
+            <span class="token comment">// Back-edge found!</span>
+            <span class="token keyword">return</span> <span class="token boolean">true</span>;
+        }
+    }
+
+    recStack.delete(node);  <span class="token comment">// Unmark</span>
+    <span class="token keyword">return</span> <span class="token boolean">false</span>;
+}</pre>
+                        </div>
+                        <div class="bg-[#13131f] p-6 text-sm">
+                            <h3 class="font-bold text-cyan-400 mb-4">Logic Breakdown</h3>
+                            <p class="text-gray-400 mb-4">We use a recursive DFS with two Sets:</p>
+                            <ul class="space-y-3">
+                                <li class="flex gap-3">
+                                    <span class="text-gray-500 font-bold">Visited (Black):</span>
+                                    <span class="text-gray-400">Nodes fully processed.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="text-cyan-500 font-bold">RecStack (Gray):</span>
+                                    <span class="text-gray-400">Nodes in current recursion path.</span>
+                                </li>
+                            </ul>
+                            <div
+                                class="mt-6 p-4 bg-cyan-900/20 border border-cyan-500/30 rounded text-cyan-200 text-xs">
+                                <strong>Condition:</strong> If we meet a neighbor that is already in
+                                <code>RecStack</code>, it means we have looped back. CYCLE DETECTED.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="impl-banker" class="mb-32">
+                <h2 class="text-3xl font-bold mb-8">Implementation: Banker's Module</h2>
+
+                <div class="glass-card rounded-2xl border-l-4 border-purple-500 overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="bg-[#0d0d14] p-6 font-mono text-xs overflow-x-auto text-gray-300 h-96">
+                            <pre>
+<span class="token keyword">while</span> (safeSeq.length < numProc) {
+    <span class="token keyword">let</span> found = <span class="token boolean">false</span>;
+
+    <span class="token keyword">for</span> (<span class="token keyword">let</span> i = 0; i < numProc; i++) {
+        <span class="token keyword">if</span> (!finish[i]) {
+            
+            <span class="token comment">// Check if Need <= Work</span>
+            <span class="token keyword">let</span> canAlloc = <span class="token boolean">true</span>;
+            <span class="token keyword">for</span> (j=0; j< m; j++) 
+               <span class="token keyword">if</span> (need[i][j] > work[j]) canAlloc = <span class="token boolean">false</span>;
+
+            <span class="token keyword">if</span> (canAlloc) {
+                <span class="token comment">// Simulate Release</span>
+                <span class="token keyword">for</span> (j=0; j< m; j++) 
+                   work[j] += alloc[i][j];
+                
+                finish[i] = <span class="token boolean">true</span>;
+                safeSeq.push(i);
+                found = <span class="token boolean">true</span>;
+            }
+        }
+    }
+    <span class="token keyword">if</span> (!found) <span class="token keyword">return</span> <span class="token boolean">null</span>; <span class="token comment">// UNSAFE</span>
+}</pre>
+                        </div>
+                        <div class="bg-[#13131f] p-6 text-sm h-96 overflow-y-auto">
+                            <h3 class="font-bold text-purple-400 mb-4">Code Deep Dive</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="text-xs font-bold text-gray-500 uppercase mb-1">Concept</div>
+                                    <p class="text-gray-300">We iterate repeatedly trying to find *any* process that can
+                                        finish with current `work` resources.</p>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-gray-500 uppercase mb-1">Critical Step</div>
+                                    <p class="text-gray-300"><code>work += alloc</code></p>
+                                    <p class="text-xs text-gray-500 mt-1">When a process finishes, it returns resources.
+                                        This increases the available pool, allowing harder processes to run later.</p>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-gray-500 uppercase mb-1">Failure Condition</div>
+                                    <p class="text-gray-300">If we scan all processes and find NO candidate (`!found`),
+                                        the system is stuck. Unsafe State.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="border-t border-white/10 bg-[#050508] py-12 text-center text-xs text-gray-600">
+                DEADLOCK TOOLKIT v2.0 • COMPREHENSIVE DOCS
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Update active nav state
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
